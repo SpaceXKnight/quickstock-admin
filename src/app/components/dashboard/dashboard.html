@@ -1,0 +1,57 @@
+<div class="dashboard-container">
+  <h2>Panel Administrativo - QuickStock</h2>
+  <button (click)="cargarDatos()" class="refresh-btn">Actualizar Datos</button>
+  <hr>
+
+  <div class="grid-layout">
+    <!-- Tabla de Inventario -->
+    <div class="panel">
+      <h3>Estado Actual del Inventario</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Producto</th>
+            <th>Stock Calculado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of productos">
+            <td>{{ p.codigo }}</td>
+            <td>{{ p.nombre }}</td>
+            <td [ngStyle]="{'color': p.stockActual <= 5 ? 'red' : 'green', 'font-weight': 'bold'}">
+              {{ p.stockActual }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Tabla de Historial -->
+    <div class="panel">
+      <h3>Historial de Movimientos</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Producto</th>
+            <th>Tipo</th>
+            <th>Cantidad</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let m of movimientos">
+            <td>{{ m.fecha | date:'short' }}</td>
+            <td>{{ m.productoNombre }}</td>
+            <td>
+              <span [class]="m.tipo === 'ENTRADA' ? 'badge-entrada' : 'badge-salida'">
+                {{ m.tipo }}
+              </span>
+            </td>
+            <td>{{ m.cantidad }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
